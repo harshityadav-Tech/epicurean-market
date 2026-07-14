@@ -1,0 +1,386 @@
+:root {
+  /* Color System - Light Theme */
+  --bg-body: #FAF8F5;
+  --bg-card: #FFFFFF;
+  --text-main: #1C2A1C;
+  --text-muted: #5C6E5C;
+  --primary-color: #1B4332;
+  --primary-light: #2D6A4F;
+  --primary-glow: rgba(45, 106, 79, 0.15);
+  --accent-color: #C7923E;
+  --accent-light: #E9D2A3;
+  --accent-glow: rgba(199, 146, 62, 0.15);
+  --border-color: #E2E8E2;
+  --shadow-color: rgba(27, 67, 50, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(27, 67, 50, 0.06);
+  
+  --success: #2E7D32;
+  --error: #C62828;
+  --warning: #EF6C00;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+}
+
+.dark {
+  /* Color System - Dark Theme */
+  --bg-body: #0E1611;
+  --bg-card: #16241C;
+  --text-main: #F4F8F5;
+  --text-muted: #9BB09B;
+  --primary-color: #52B788;
+  --primary-light: #74C69D;
+  --primary-glow: rgba(116, 198, 157, 0.15);
+  --accent-color: #F1B55B;
+  --accent-light: #F7D08A;
+  --accent-glow: rgba(241, 181, 91, 0.15);
+  --border-color: #273A2F;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --glass-bg: rgba(22, 36, 28, 0.75);
+  --glass-border: rgba(244, 248, 245, 0.06);
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Typography styles */
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+/* Main Layout Wrapper */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex-grow: 1;
+}
+
+/* Utility Animations */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px) rotate(-3deg); }
+  75% { transform: translateX(4px) rotate(3deg); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Custom interactive cart buttons */
+.add-to-cart-btn {
+  position: relative;
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  border: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.add-to-cart-btn:hover {
+  background-color: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.add-to-cart-btn:active {
+  transform: translateY(0);
+}
+
+/* Qty Adjustment Button CSS */
+.qty-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-body);
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  height: 42px;
+  width: 100%;
+  animation: scaleUp 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.qty-btn {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  width: 36px;
+  height: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.qty-btn:hover {
+  background-color: var(--primary-glow);
+}
+
+.qty-display {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 16px;
+}
+
+/* Stepper CSS for Checkout */
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.stepper::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: var(--border-color);
+  z-index: 1;
+}
+
+.step-node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  transition: var(--transition-smooth);
+}
+
+.step-node.active .step-circle {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: white;
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.step-node.completed .step-circle {
+  border-color: var(--success);
+  background: var(--success);
+  color: white;
+}
+
+.step-label {
+  font-size: 12px;
+  margin-top: 6px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: var(--transition-smooth);
+}
+
+.step-node.active .step-label {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* Indian Payment Gateway styles */
+.payment-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.payment-method-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.payment-method-card:hover {
+  border-color: var(--primary-light);
+  background-color: var(--shadow-color);
+}
+
+.payment-method-card.selected {
+  border-color: var(--primary-color);
+  background-color: var(--primary-glow);
+}
+
+.upi-scan-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius-md);
+  background: var(--bg-body);
+  margin-top: 16px;
+  animation: fadeIn 0.4s ease;
+}
+
+.qr-code-box {
+  width: 180px;
+  height: 180px;
+  background: white;
+  padding: 12px;
+  border-radius: var(--border-radius-sm);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  margin: 16px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.qr-code-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary-color);
+  box-shadow: 0 0 8px var(--primary-color);
+  animation: scanQR 2s infinite linear;
+}
+
+@keyframes scanQR {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+.netbanking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.bank-option-btn {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-radius: var(--border-radius-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.bank-option-btn:hover {
+  border-color: var(--primary-color);
+  background-color: var(--primary-glow);
+}
+
+.bank-option-btn.selected {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* Card payment inputs */
+.card-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+
+.premium-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-radius: var(--border-radius-sm);
+  font-size: 15px;
+  transition: var(--transition-smooth);
+  outline: none;
+}
+
+.premium-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.rupay-logo-badge {
+  background: linear-gradient(135deg, #1A3E8A, #EE5822);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
